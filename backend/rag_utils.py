@@ -15,17 +15,17 @@ def retrieve(query: str, k: int = 2,vectorstore=None) -> list[str]:
 # Define the generation function that prompts the LLM with retrieved context
 def generate(query, retrieved_chunks,model) -> str:
 
-    prompt = f"""
-    You are an AI assistant answering questions about medical insurance policies.
+    prompt = f"""You are an AI assistant answering questions about AuroraStay hotel policies.
+        Give clear, accurate, guest-friendly answers based only on the retrieved
+        policy information.
 
-    User Query:
-    {query}
+        User Query:
+        {query}
 
-    Retrieved Policy Information:
-    {retrieved_chunks}
+        Retrieved Policy Information:
+        {retrieved_chunks}
 
-    Rules:
-
+        Rules:
 
             1. Use only information explicitly supported by the retrieved policy information.
             2. Do not use outside knowledge, assumptions, or information not present in the retrieved policy information.
@@ -64,8 +64,10 @@ def generate(query, retrieved_chunks,model) -> str:
         -  Keep the answer concise, clear, and relevant. Use bullets when they make
            conditions or options easier to understand. Do not include unrelated details.
 
-    Answer:
-    """
+
+        Answer:
+        """
+
 
     return model.invoke(prompt)
 
